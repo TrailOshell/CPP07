@@ -6,7 +6,7 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 02:56:09 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/07 02:56:31 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/07 03:43:53 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -20,7 +20,7 @@ D_FLAGS	 = -D DEBUG_MODE=1
 INC      = .
 INCS     = whatever.hpp
 
-SRCS     = main.cpp \
+SRCS     = main.cpp
 
 OBJS_PTH = objs/
 OBJS     = $(SRCS:%.cpp=$(OBJS_PTH)%.o)
