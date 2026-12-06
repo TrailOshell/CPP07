@@ -47,7 +47,7 @@ build-*/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
+#Makefile
 install_manifest.txt
 compile_commands.json
 
@@ -66,3 +66,9 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# CPP07
+en.subject.pdf
+ex00/whatever
+ex01/iter
+ex02/array
