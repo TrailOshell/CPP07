@@ -44,45 +44,39 @@ void to_lower(std::string &str)
 		str[i] = std::tolower(str[i]);
 }
 
-void print_int(int &i)
+template <typename T>
+void print_array(const T &array)
 {
-	std::cout << CYN << i << " ";
+	std::cout << CYN << array << " " << NCL << std::endl;
 }
 
-void print_str(std::string &str)
-{
-	std::cout << GRN << str << " ";
-}
-
-int main( void )
+int main(int argc, char** argv)
 {
 	std::cout << PUR "Test " CYN "int array" NCL << std::endl;
 	int int_arr[] = {1, 2, 3};
-	::iter(int_arr, 3, print_int);
+	::iter(int_arr, 3, print_array<int>);
 	std::cout << PUR " | +2 | " NCL;
 	::iter(int_arr, 3, plus_two);
-	::iter(int_arr, 3, print_int);
+	::iter(int_arr, 3, print_array<int>);
 	std::cout << PUR " | -2 | " NCL;
 	::iter(int_arr, 3, minus_two);
-	::iter(int_arr, 3, print_int);
+	::iter(int_arr, 3, print_array<int>);
 	std::cout << PUR " | *2 | " NCL;
 	::iter(int_arr, 3, times_two);
-	::iter(int_arr, 3, print_int);
+	::iter(int_arr, 3, print_array<int>);
 	std::cout << PUR " | /2 | " NCL;
 	::iter(int_arr, 3, divide_two);
-	::iter(int_arr, 3, print_int);
-	std::cout << NCL << std::endl;
+	::iter(int_arr, 3, print_array<int>);
 
 	std::cout << PUR "Test " GRN "string array" NCL << std::endl;
 	std::string str_arr[] = {"Hello", "World", "!"};
-	::iter(str_arr, 3, print_str);
+	::iter(str_arr, 3, print_array<std::string>);
 	std::cout << PUR " | to_upper | " NCL;
 	::iter(str_arr, 3, to_upper);
-	::iter(str_arr, 3, print_str);
+	::iter(str_arr, 3, print_array<std::string>);
 	std::cout << PUR " | to_lower | " NCL;
 	::iter(str_arr, 3, to_lower);
-	::iter(str_arr, 3, print_str);
-	std::cout << NCL << std::endl;
+	::iter(str_arr, 3, print_array<std::string>);
 
 	return 0;
 }

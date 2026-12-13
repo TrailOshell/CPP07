@@ -19,13 +19,52 @@ struct s_test {
 	char b;
 };
 
+template <typename T>
+void print_array(const T &array, std::string text)
+{
+	std::cout << PUR << text;
+	std::cout << BLU "\tsize = " << CYN << array.size() << " ";
+	std::cout << PUR << ": ";
+	std::cout << PUR "{";
+	for (size_t i = 0; i < array.size(); i++)
+	{
+		std::cout << CYN << array[i];
+		if (i + 1 < array.size())
+			std::cout << PUR << ", ";
+	}
+	std::cout << PUR "}";
+	std::cout << NCL << std::endl;
+}
+
+void print_s_test(Array<s_test> const &array, std::string text)
+{
+	std::cout << PUR << text;
+	std::cout << BLU "\tsize = " << CYN << array.size() << " ";
+	std::cout << PUR << ": ";
+	std::cout << PUR "{";
+	for (size_t i = 0; i < array.size(); i++)
+	{
+		std::cout << CYN << array[i].a;
+		std::cout << YLW << array[i].b;
+		if (i + 1 < array.size())
+			std::cout << PUR << ", ";
+	}
+	std::cout << PUR "}";
+	std::cout << NCL << std::endl;
+}
+
+void print_header(std::string text)
+{
+	std::cout << GRN <<
+}
+
 int main(int, char**)
 {
 	std::cout << PUR "Empty Array" NCL << std::endl;
 	Array<int> emptyArray;
-	std::cout << "emptyArray size: " << emptyArray.size() << std::endl;
+	std::cout << BLU "emptyArray size: " << CYN << emptyArray.size() << std::endl;
 	
-	std::cout << PUR << std::endl << "Out of Bounce" << NCL << std::endl;
+	std::cout << PUR << std::endl << "Out of Bounds" << NCL << std::endl;
 	try {
 		std::cout << "emptyArray[5]: " << emptyArray[5] << std::endl;
 	}
@@ -37,45 +76,26 @@ int main(int, char**)
 	Array<int> intArray(5);
 	for (int i = 0; i < 5; i++)
 		intArray[i] = i;
-	std::cout << "intArray size: " << intArray.size() << std::endl;
-	std::cout << "intArray: ";
-	for (int i = 0; i < 5; i++)
-		std::cout << intArray[i] << " ";
-	std::cout << std::endl;
+	print_array(intArray, "intArray");
 
 	std::cout << PUR << std::endl << "Double Array" << NCL << std::endl;
 	Array<double> doubleArray(10);
 	for (int i = 0; i < 10; i++)
 		doubleArray[i] = i / 2.0;
-	std::cout << "doubleArray size: " << doubleArray.size() << std::endl;
-	std::cout << "doubleArray: ";
-	for (int i = 0; i < 10; i++)
-		std::cout << doubleArray[i] << " ";
+	print_array(doubleArray, "doubleArray");
 	std::cout << std::endl;
 
 	std::cout << PUR << std::endl << "Copy Constructor using int array" << NCL << std::endl;
     Array<int> intArrayCopy(intArray);
-    std::cout << "intArrayCopy size: " << intArrayCopy.size() << std::endl;
-    std::cout << "intArrayCopy: ";
-	for (int i = 0; i < 5; i++)
-        std::cout << intArrayCopy[i] << " ";
-    std::cout << std::endl;
+	print_array(intArrayCopy, "intArrayCopy");
 
     std::cout << PUR << std::endl << "Assignment Operator using double array" << NCL << std::endl;
     Array<double> doubleArrayAssignment = doubleArray;
-    std::cout << "doubleArrayAssignment size: " << doubleArrayAssignment.size() << std::endl;
-    std::cout << "doubleArrayAssignment: ";
-	for (int i = 0; i < 10; i++)
-        std::cout << doubleArrayAssignment[i] << " ";
-    std::cout << std::endl;
+	print_array(doubleArrayAssignment, "doubleArrayAssignment");
 
     std::cout << PUR << std::endl << "Const Instance" << NCL << std::endl;
 	const Array<int> constIntArray(intArray);
-	std::cout << "constIntArray size: " << constIntArray.size() << std::endl;
-	std::cout << "constIntArray: ";
-	for (int i = 0; i < 5; i++)
-		std::cout << constIntArray[i] << " ";
-	std::cout << std::endl;
+	print_array(constIntArray, "constIntArray");
 
     std::cout << PUR << std::endl << "Complex Array Type from own struct" << NCL << std::endl;
 	Array<s_test> structArray(6);
@@ -84,11 +104,7 @@ int main(int, char**)
 		structArray[i].a = i;
 		structArray[i].b = 'a' + i;
 	}
-	std::cout << "structArray size: " << structArray.size() << std::endl;
-	std::cout << "structArray: ";
-	for (int i = 0; i < 6; i++)
-		std::cout << structArray[i].a << structArray[i].b << " ";
-	std::cout << std::endl;
+	print_s_test(structArray, "structArray");
 
 	return (0);
 }

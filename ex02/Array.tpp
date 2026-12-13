@@ -15,12 +15,10 @@
 
 // Constructors
 template <typename T>
-Array<T>::Array() : _arr(NULL), _size(0)
-{}
+Array<T>::Array() : _arr(NULL), _size(0) {}
 
 template <typename T>
-Array<T>::Array(unsigned int n) : _arr(new T[n]), _size(n)
-{}
+Array<T>::Array(unsigned int n) : _arr(new T[n]), _size(n) {}
 
 template <typename T>
 Array<T>::Array(Array const &copy) : _arr(new T[copy._size]), _size(copy._size)
