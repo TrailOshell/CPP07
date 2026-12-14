@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:36:45 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 05:36:46 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:15:23 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ template <typename T>
 void print_array(const T &array, std::string text)
 {
 	std::cout << PUR << text;
-	std::cout << BLU "\tsize = " << CYN << array.size() << " ";
+	std::cout << BLU "\tsize = " << CYN << array.size() << "\t";
 	std::cout << PUR << ": ";
 	std::cout << PUR "{";
 	for (size_t i = 0; i < array.size(); i++)
@@ -39,7 +39,7 @@ void print_array(const T &array, std::string text)
 void print_s_test(Array<s_test> const &array, std::string text)
 {
 	std::cout << PUR << text;
-	std::cout << BLU "\tsize = " << CYN << array.size() << " ";
+	std::cout << BLU "\tsize = " << CYN << array.size() << "\t";
 	std::cout << PUR << ": ";
 	std::cout << PUR "{";
 	for (size_t i = 0; i < array.size(); i++)
@@ -53,9 +53,26 @@ void print_s_test(Array<s_test> const &array, std::string text)
 	std::cout << NCL << std::endl;
 }
 
+void printRepeat(std::string text, int n, std::string color)
+{
+	std::cout << color;
+
+	while (n--)
+		std::cout << text;
+}
+
 void print_header(std::string text)
 {
-	std::cout << GRN <<
+	int len = 80;
+	std::string end = "=== == =";
+	
+	std::cout << PUR << text << " ";
+
+	len -= text.length() + end.length();
+	if (len >= 0)
+		printRepeat("=", len, GRN);
+
+	std::cout << GRN << end << NCL << std::endl;
 }
 
 int main(int, char**)
@@ -72,32 +89,32 @@ int main(int, char**)
 		std::cout << e.what() << std::endl;
 	}
 
-	std::cout << PUR << std::endl << "Int Array" << NCL << std::endl;
+	print_header("Int Array");
 	Array<int> intArray(5);
 	for (int i = 0; i < 5; i++)
 		intArray[i] = i;
 	print_array(intArray, "intArray");
 
-	std::cout << PUR << std::endl << "Double Array" << NCL << std::endl;
+	print_header("Double Array");
 	Array<double> doubleArray(10);
 	for (int i = 0; i < 10; i++)
 		doubleArray[i] = i / 2.0;
 	print_array(doubleArray, "doubleArray");
 	std::cout << std::endl;
 
-	std::cout << PUR << std::endl << "Copy Constructor using int array" << NCL << std::endl;
+	print_header("Copy Constructor using int array");
     Array<int> intArrayCopy(intArray);
 	print_array(intArrayCopy, "intArrayCopy");
 
-    std::cout << PUR << std::endl << "Assignment Operator using double array" << NCL << std::endl;
+    print_header("Assignment Operator using double array");
     Array<double> doubleArrayAssignment = doubleArray;
 	print_array(doubleArrayAssignment, "doubleArrayAssignment");
 
-    std::cout << PUR << std::endl << "Const Instance" << NCL << std::endl;
+    print_header("Const Instance");
 	const Array<int> constIntArray(intArray);
 	print_array(constIntArray, "constIntArray");
 
-    std::cout << PUR << std::endl << "Complex Array Type from own struct" << NCL << std::endl;
+	print_header("Complex Array Type from own struct");
 	Array<s_test> structArray(6);
 	for (int i = 0; i < 6; i++)
 	{
