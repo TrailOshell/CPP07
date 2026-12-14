@@ -67,9 +67,14 @@ vcpkg_installed/
 Testing/
 .cache/
 
+# vscode
+.vscode/settings.json
+
 # CPP07
 en.subject.pdf
 ex00/whatever
 ex01/iter
 ex02/Array
-.vscode/settings.json
+ex00/d_whatever
+ex01/d_iter
+ex02/d_Array
