@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:07:26 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/14 20:51:09 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/14 22:59:42 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,27 @@ void print_array(const T &array)
 	std::cout << CYN << array << " " << NCL;
 }
 
+void print_header(std::string text, std::string filler)
+{
+	std::string end = "=== == =";
+	
+	std::cout << PUR << text << " ";
+
+	std::cout << GRN;
+	int len = 80 - (text.length() + end.length()) + filler.length();
+	if (len > 0)
+		while (len--)
+			std::cout << "=";
+
+	std::cout << GRN << end << NCL << std::endl;
+}
+
 int main(int argc, char** argv)
 {
-	std::cout << PUR "Test " CYN "int array" NCL << std::endl;
+	std::cout << PUR "===== " GRN "ex01" PUR " ================================================================= == =" << std::endl;
+	std::cout << std::endl;
+	
+	print_header(PUR "Test " CYN "int array", PUR CYN);
 	int int_arr[] = {1, 2, 3};
 	::iter(int_arr, 3, print_array<int>);
 	
@@ -71,8 +89,10 @@ int main(int argc, char** argv)
 	std::cout << PUR " | /2 | " NCL;
 	::iter(int_arr, 3, divide_two);
 	::iter(int_arr, 3, print_array<int>);
+	
+	std::cout << std::endl;
 
-	std::cout << PUR "Test " GRN "string array" NCL << std::endl;
+	print_header(PUR "Test " YLW "string array" , PUR YLW);
 	std::string str_arr[] = {"Hello", "World", "!"};
 	::iter(str_arr, 3, print_array<std::string>);
 
