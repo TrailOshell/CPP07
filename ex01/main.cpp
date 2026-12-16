@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:07:26 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/14 22:59:42 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:00:29 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,20 +73,24 @@ int main(int argc, char** argv)
 	print_header(PUR "Test " CYN "int array", PUR CYN);
 	int int_arr[] = {1, 2, 3};
 	::iter(int_arr, 3, print_array<int>);
+	std::cout << std::endl;
 	
-	std::cout << PUR " | +2 | " NCL;
+	std::cout << PUR "| +2 | " NCL << std::endl;
 	::iter(int_arr, 3, plus_two);
 	::iter(int_arr, 3, print_array<int>);
+	std::cout << std::endl;
 
-	std::cout << PUR " | -2 | " NCL;
+	std::cout << PUR "| -2 | " NCL << std::endl;
 	::iter(int_arr, 3, minus_two);
 	::iter(int_arr, 3, print_array<int>);
+	std::cout << std::endl;
 
-	std::cout << PUR " | *2 | " NCL;
+	std::cout << PUR "| *2 | " NCL << std::endl;
 	::iter(int_arr, 3, times_two);
 	::iter(int_arr, 3, print_array<int>);
+	std::cout << std::endl;
 
-	std::cout << PUR " | /2 | " NCL;
+	std::cout << PUR "| /2 | " NCL << std::endl;
 	::iter(int_arr, 3, divide_two);
 	::iter(int_arr, 3, print_array<int>);
 	
