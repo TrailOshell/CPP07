@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:36:45 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/14 23:03:30 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:51:11 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,9 +32,8 @@ void print_array(const T &array, std::string text)
 		if (i + 1 < array.size())
 			std::cout << PUR << ", ";
 	}
-	std::cout << PUR "}";
-	std::cout << NCL << std::endl;
-	std::cout << GRN "‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾" << std::endl;
+	std::cout << PUR "}" << std::endl;
+	std::cout << std::endl;
 }
 
 void print_s_test(Array<s_test> const &array, std::string text)
@@ -50,9 +49,8 @@ void print_s_test(Array<s_test> const &array, std::string text)
 		if (i + 1 < array.size())
 			std::cout << PUR << ", ";
 	}
-	std::cout << PUR "}";
-	std::cout << NCL << std::endl;
-	std::cout << GRN "‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾" << std::endl;
+	std::cout << PUR "}" << std::endl;
+	std::cout << std::endl;
 }
 
 void print_header(std::string text, std::string filler)
@@ -78,7 +76,7 @@ int main(int, char**)
 	print_header(PUR "Empty Array", PUR);
 	Array<int> emptyArray;
 	std::cout << BLU "emptyArray size: " << CYN << emptyArray.size() << std::endl;
-	std::cout << GRN "‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾" << std::endl;
+	std::cout << std::endl;
 	
 	print_header(PUR "Out of Bounds", PUR);
 	try {
@@ -87,7 +85,7 @@ int main(int, char**)
 	catch (std::exception &e) {
 		std::cout << e.what() << std::endl;
 	}
-	std::cout << GRN "‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾" << std::endl;
+	std::cout << std::endl;
 
 	print_header("Int Array", "");
 	Array<int> intArray(5);

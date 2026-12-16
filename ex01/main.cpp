@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:07:26 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/16 22:00:29 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:58:52 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,45 +68,51 @@ void print_header(std::string text, std::string filler)
 int main(int argc, char** argv)
 {
 	std::cout << PUR "===== " GRN "ex01" PUR " ================================================================= == =" << std::endl;
-	std::cout << std::endl;
+	std::cout << PUR "‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾" << std::endl;
 	
 	print_header(PUR "Test " CYN "int array", PUR CYN);
 	int int_arr[] = {1, 2, 3};
+	std::cout << PUR "new --> " NCL;
 	::iter(int_arr, 3, print_array<int>);
 	std::cout << std::endl;
 	
-	std::cout << PUR "| +2 | " NCL << std::endl;
+	std::cout << PUR " +2 --> " NCL;
 	::iter(int_arr, 3, plus_two);
 	::iter(int_arr, 3, print_array<int>);
 	std::cout << std::endl;
 
-	std::cout << PUR "| -2 | " NCL << std::endl;
+	std::cout << PUR " -2 --> " NCL;
 	::iter(int_arr, 3, minus_two);
 	::iter(int_arr, 3, print_array<int>);
 	std::cout << std::endl;
 
-	std::cout << PUR "| *2 | " NCL << std::endl;
+	std::cout << PUR " *2 --> " NCL;
 	::iter(int_arr, 3, times_two);
 	::iter(int_arr, 3, print_array<int>);
 	std::cout << std::endl;
 
-	std::cout << PUR "| /2 | " NCL << std::endl;
+	std::cout << PUR " /2 --> " NCL;
 	::iter(int_arr, 3, divide_two);
 	::iter(int_arr, 3, print_array<int>);
+	std::cout << std::endl;
 	
 	std::cout << std::endl;
 
 	print_header(PUR "Test " YLW "string array" , PUR YLW);
 	std::string str_arr[] = {"Hello", "World", "!"};
+	std::cout << PUR "   new   --> " NCL;
 	::iter(str_arr, 3, print_array<std::string>);
+	std::cout << std::endl;
 
-	std::cout << PUR " | to_upper | " NCL;
+	std::cout << PUR "to_upper --> " NCL;
 	::iter(str_arr, 3, to_upper);
 	::iter(str_arr, 3, print_array<std::string>);
+	std::cout << std::endl;
 
-	std::cout << PUR " | to_lower | " NCL;
+	std::cout << PUR "to_lower --> " NCL;
 	::iter(str_arr, 3, to_lower);
 	::iter(str_arr, 3, print_array<std::string>);
+	std::cout << std::endl;
 
 	return 0;
 }
