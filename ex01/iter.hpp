@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   iter.hpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
+/*   By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:07:21 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/08 05:05:57 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:20:20 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include<iostream>
 
 template<typename T_array, typename T_function>
-void iter(T_array *array, size_t length, T_function function)
+void iter(T_array *array, const size_t length, T_function function)
 {
 	for (size_t i = 0; i < length; i++)
 	{
