@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:36:45 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/16 22:51:11 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:58:49 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void print_array(const T &array, std::string text)
 		if (i + 1 < array.size())
 			std::cout << PUR << ", ";
 	}
-	std::cout << PUR "}" << std::endl;
+	std::cout << PUR "}" << NCL << std::endl;
 	std::cout << std::endl;
 }
 
@@ -49,7 +49,7 @@ void print_s_test(Array<s_test> const &array, std::string text)
 		if (i + 1 < array.size())
 			std::cout << PUR << ", ";
 	}
-	std::cout << PUR "}" << std::endl;
+	std::cout << PUR "}" << NCL << std::endl;
 	std::cout << std::endl;
 }
 
