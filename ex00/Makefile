@@ -6,14 +6,14 @@
 #    By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/07 02:56:09 by tsomchan          #+#    #+#              #
-#    Updated: 2026/12/07 03:43:53 by tsomchan         ###   ########.fr        #
+#    Updated: 2026/12/18 00:02:29 by tsomchan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME     = whatever
 NAME_D   = d_$(NAME)
 
-C++      = c++
+CXX     = c++
 C_FLAGS  = -std=c++98 -Wall -Wextra -Werror
 D_FLAGS	 = -D DEBUG_MODE=1
 
@@ -29,10 +29,10 @@ OBJS_D	 = $(SRCS:%.cpp=$(OBJS_PTH)%_d.o)
 all: $(NAME)
 
 $(NAME):$(OBJS)
-	$(C++) $(C_FLAGS) $(OBJS) -I$(INC) -o $(NAME)
+	$(CXX) $(C_FLAGS) $(OBJS) -I$(INC) -o $(NAME)
 
 $(OBJS_PTH)%.o: %.cpp Makefile $(INCS) | $(OBJS_PTH)
-	$(C++) $(C++FLAGS) -c $< -o $@
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 $(OBJS_PTH):
 	mkdir -p $(OBJS_PTH)
 
@@ -70,9 +70,9 @@ debug : $(NAME_D)
 	./$(NAME_D)
 
 $(NAME_D): $(OBJS_D)
-	$(C++) $(C++FLAGS) $(OBJS_D) $(D_FLAGS) -I$(INC) -o $(NAME_D)
+	$(CXX) $(CXXFLAGS) $(OBJS_D) $(D_FLAGS) -I$(INC) -o $(NAME_D)
 
 $(OBJS_PTH)%_d.o: %.cpp Makefile $(INCS) | $(OBJS_PTH)
-	$(C++) $(C++FLAGS) -c $< -o $@ $(D_FLAGS)
+	$(CXX) $(CXXFLAGS) -c $< -o $@ $(D_FLAGS)
 
 .PHONY: d debug
