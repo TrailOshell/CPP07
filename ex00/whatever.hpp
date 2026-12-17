@@ -6,7 +6,7 @@
 /*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 03:07:32 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/18 00:04:57 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/18 02:14:30 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 
 # include<iostream>
 
+// the subject says "using namespace" is forbidden. but declaring namespace itself should be fine.
+// The point is to have a project with clear function call. it should be a good practice to give the function a namespace to avoid ambiguos call.
 namespace whatever
 {
 	template<typename T>
