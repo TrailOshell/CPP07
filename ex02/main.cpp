@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tsomchan <tsomchan@student.42bangkok.co    +#+  +:+       +#+        */
+/*   By: tsomchan <tsomchan@student.42bangkok.com>  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:36:45 by tsomchan          #+#    #+#             */
-/*   Updated: 2026/12/17 17:58:49 by tsomchan         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:55:26 by tsomchan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,12 @@ void print_array(const T &array, std::string text)
 	std::cout << PUR "{";
 	for (size_t i = 0; i < array.size(); i++)
 	{
-		std::cout << CYN << array[i];
+		try {
+			std::cout << CYN << array[i];
+		}
+		catch (std::exception &e) {
+			std::cout << std::endl << YLW << e.what() << NCL << std::endl;
+		}
 		if (i + 1 < array.size())
 			std::cout << PUR << ", ";
 	}
@@ -44,8 +49,13 @@ void print_s_test(Array<s_test> const &array, std::string text)
 	std::cout << PUR "{";
 	for (size_t i = 0; i < array.size(); i++)
 	{
-		std::cout << CYN << array[i].a;
-		std::cout << YLW << array[i].b;
+		try {
+			std::cout << CYN << array[i].a;
+			std::cout << YLW << array[i].b;
+		}
+		catch (std::exception &e) {
+			std::cout << std::endl << YLW << e.what() << NCL << std::endl;
+		}
 		if (i + 1 < array.size())
 			std::cout << PUR << ", ";
 	}
@@ -83,20 +93,30 @@ int main(int, char**)
 		std::cout << BLU "emptyArray[5]: " << CYN << emptyArray[5] << std::endl;
 	}
 	catch (std::exception &e) {
-		std::cout << e.what() << std::endl;
+		std::cout << YLW << e.what() << NCL << std::endl;
 	}
 	std::cout << std::endl;
 
 	print_header("Int Array", "");
 	Array<int> intArray(5);
-	for (int i = 0; i < 5; i++)
-		intArray[i] = i;
+	try {
+		for (int i = 0; i < 5; i++)
+			intArray[i] = i;
+	}
+	catch (std::exception &e) {
+		std::cout << YLW "for loop error: "  << e.what() << NCL << std::endl;
+	}
 	print_array(intArray, "intArray");
 
 	print_header("Double Array", "");
 	Array<double> doubleArray(10);
-	for (int i = 0; i < 10; i++)
-		doubleArray[i] = i / 2.0;
+	try {
+		for (int i = 0; i < 10; i++)
+			doubleArray[i] = i / 2.0;
+	}
+	catch (std::exception &e) {
+		std::cout << YLW "for loop error: "  << e.what() << NCL << std::endl;
+	}
 	print_array(doubleArray, "doubleArray");
 
 	print_header("Int Array " CYN "from " YLW "Copy " PUR "Constructor", CYN YLW PUR);
@@ -113,12 +133,24 @@ int main(int, char**)
 
 	print_header("Complex Array Type " CYN "from " PUR "self struct", CYN PUR);
 	Array<s_test> structArray(6);
-	for (int i = 0; i < 6; i++)
-	{
-		structArray[i].a = i;
-		structArray[i].b = 'a' + i;
+	try {
+		for (int i = 0; i < 6; i++)
+		{
+			structArray[i].a = i;
+			structArray[i].b = 'a' + i;
+		}
+	}
+	catch (std::exception &e) {
+		std::cout << YLW "for loop error: "  << e.what() << NCL << std::endl;
 	}
 	print_s_test(structArray, "structArray");
+
+	if (DEBUG_MODE >= 1)
+	{
+		print_header("Print " CYN "int * a = new int();", CYN);
+		int * a = new int();
+		std::cout << BLU << a << std::endl;
+	}
 
 	return (0);
 }
